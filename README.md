@@ -36,6 +36,7 @@ for each wear category.</p>
 <p align="justify">
 8. Visulaize the sequence patterns using matplotlib.
 </p>
+
 ### Program:
 
 ```python
@@ -43,16 +44,35 @@ from collections import defaultdict
 from itertools import combinations
 # Function to generate candidate k-item sequences
 def generate_candidates(dataset, k):
+ candidate_count = defaultdict(int)
 
+    for sequence in dataset:
+        for itemset in combinations(sequence, k):
+            candidate_count[itemset] += 1
 
-    /WRITE YOUR CODE HERE/
-
+    return candidate_count
 
 #Function to perform GSP algorithm
 def gsp(dataset, min_support):
+    # Step 1: Initialize the frequent patterns dictionary
+    frequent_patterns = defaultdict(int)
 
+    # Step 2: Generate frequent 1-item sequences
+    k = 1
+    candidate_count = generate_candidates(dataset, k)
 
-  /WRITE YOUR CODE HERE/
+    # Step 3: Prune and update frequent patterns
+    frequent_patterns.update({itemset: count for itemset, count in candidate_count.items() if count >= min_support})
+
+    # Step 4: Generate frequent k-item sequences until no more can be generated
+    while candidate_count:
+        k += 1
+        candidate_count = generate_candidates(dataset, k)
+
+        # Prune and update frequent patterns
+        frequent_patterns.update({itemset: count for itemset, count in candidate_count.items() if count >= min_support})
+
+    return frequent_patterns
 
 
 #Example dataset for each category
@@ -100,8 +120,12 @@ if party_wear_result:
  print(f"Pattern: {pattern}, Support: {support}")
 else:
  print("No frequent sequential patterns found in Party Wear.")
+
 ```
 ### Output:
+
+<img width="815" height="450" alt="222" src="https://github.com/user-attachments/assets/2cc448f2-896b-4944-beeb-c21cadafe575" />
+
 
 ### Visualization:
 ```python
@@ -131,5 +155,11 @@ visualize_patterns_line(party_wear_result, 'Party Wear')
 ```
 ### Output:
 
+<img width="1061" height="629" alt="2" src="https://github.com/user-attachments/assets/a5278dc3-a802-41e4-9b3b-3a150fe97411" />
+
+<img width="1067" height="667" alt="3" src="https://github.com/user-attachments/assets/52811de0-9f88-4e64-9add-0b235f5f4306" />
+
 
 ### Result:
+
+The GSP algorithm was successfully implemented in Python. Frequent sequential patterns were discovered for different categories (Top Wear, Bottom Wear, and Party Wear) based on a minimum support threshold. The results were also visualized using line plots for better understanding.
